@@ -27,3 +27,16 @@ override.tf.json
 
 # Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
 # example: *tfplan*
+
+# Public repo: never commit variable values, keys, plans or build output
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+*.tfplan
+tfplan*
+**/.build/
+*-key.json
+*credentials*.json
+.terraform.lock.hcl
+.env
+__pycache__/

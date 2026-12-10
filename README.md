@@ -1,3 +1,20 @@
+# cloudstack_iac
+Example IaC stacks for Cloud Stack (SLD). Each stack is a folder under `stacks/`; import it in
+SLD with this repo and the folder as the stack path. Credentials come from SLD, never from here.
+
+| Stack | What it creates | Outputs |
+|---|---|---|
+| `stacks/gcp_cloudrun_hello` | Cloud Run hello world service, scales to zero | URL and a `curl` to test it |
+| `stacks/gcp_cloudrun_job` | Cloud Run job that prints a greeting | Command to run it |
+| `stacks/gcp_function_hello` | Python HTTP Cloud Function (2nd gen) and its private source bucket | URL and a `curl` to test it |
+| `stacks/gcp_vpc` | Custom-mode VPC with one subnet | Network and subnet |
+
+None has a fixed cost. The Cloud Run stacks and the function need `service_account`: the
+runtime account the deployer can act as. The services stay private, so the `curl` sends an
+identity token; the caller needs Cloud Run Invoker.
+
+The files at the repo root are the original AWS VPC example.
+
 # aws_vpc_poc
 Terraform AWS VPC |  Simple example for testing SLD 
 

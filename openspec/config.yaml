@@ -1,0 +1,10 @@
+schema: spec-driven
+
+context: |
+  Public monorepo of example IaC stacks for Cloud Stack (SLD). Each stack lives in
+  stacks/<provider>_<name>/ and is imported in SLD with that folder as its path.
+  The repo is PUBLIC: never commit project IDs, account IDs, state, tfvars with real
+  values, keys or backend bucket names. Credentials come from the runner's environment
+  (GOOGLE_CLOUD_KEYFILE_JSON / GOOGLE_PROJECT for GCP).
+  Stacks must have no fixed cost: pay-per-use or free resources only.
+  Artifacts, code and commits in English; commits only under the author, no AI mention.
